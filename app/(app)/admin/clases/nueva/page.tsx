@@ -31,9 +31,9 @@ export default async function NuevaClase() {
   const dias = (Object.keys(NOMBRE_DIA) as DiaSemana[]).map((dia) => ({ valor: dia, etiqueta: NOMBRE_DIA[dia] }));
 
   return (
-    <Card className="max-w-xl">
+    <Card className="max-w-xl border-t-8 border-t-primary">
       <CardHeader>
-        <h1 className="text-2xl font-bold">Nueva clase</h1>
+        <h1 className="text-4xl font-bold leading-none">Nueva clase</h1>
         <CardDescription>La clase se repite todas las semanas en el día y horario que elijas.</CardDescription>
       </CardHeader>
       <CardContent>

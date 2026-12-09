@@ -6,7 +6,7 @@ import { formatearDia } from "@/lib/utils";
 import { EstadoDeReserva } from "@/components/estado-reserva";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Almanaque } from "@/components/almanaque";
 import { CancelarReserva } from "./cancelar";
 
 type Props = {
@@ -34,7 +34,7 @@ export default async function DetalleDeReserva({ params, searchParams }: Props) 
   const confirmada = reserva.estado === "CONFIRMADA";
 
   return (
-    <article className="flex flex-col gap-4">
+    <article className="flex max-w-2xl flex-col gap-4">
       {confirmada && mail === "enviado" ? (
         <Alert variant="success">
           <AlertTitle>Tu reserva está confirmada</AlertTitle>
@@ -51,17 +51,20 @@ export default async function DetalleDeReserva({ params, searchParams }: Props) 
         </Alert>
       ) : null}
 
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <h1 className="break-words text-2xl font-bold">{reserva.clase.nombre}</h1>
-            <EstadoDeReserva estado={reserva.estado} />
+      <section className="rounded-md border bg-card">
+        <div className="flex items-start gap-4 p-6">
+          <Almanaque fecha={reserva.fecha} />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h1 className="break-words text-3xl font-bold leading-none sm:text-4xl">{reserva.clase.nombre}</h1>
+              <EstadoDeReserva estado={reserva.estado} />
+            </div>
+            <p className="text-muted-foreground">
+              {formatearDia(reserva.fecha)}, de {reserva.clase.horaInicio} a {reserva.clase.horaFin}
+            </p>
           </div>
-          <CardDescription>
-            {formatearDia(reserva.fecha)} · {reserva.clase.horaInicio} a {reserva.clase.horaFin}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+        </div>
+        <div className="flex flex-col gap-4 border-t p-6">
           {confirmada ? (
             <>
               <p className="text-sm text-muted-foreground">
@@ -81,8 +84,8 @@ export default async function DetalleDeReserva({ params, searchParams }: Props) 
               </Button>
             ) : null}
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
     </article>
   );
 }

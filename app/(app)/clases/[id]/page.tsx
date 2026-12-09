@@ -3,7 +3,9 @@ import { requerirUsuario } from "@/lib/auth";
 import { contarReservasConfirmadas, obtenerClase } from "@/lib/db/clases";
 import { NOMBRE_DIA, proximasFechas } from "@/lib/clases";
 import { hayCupoDisponible } from "@/lib/reservas";
+import { colorDeDisciplina } from "@/lib/disciplinas";
 import { aIsoDia, formatearDia } from "@/lib/utils";
+import { MarcaDisciplina, estiloDeDisco } from "@/components/marca-disciplina";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormularioReserva, type OpcionDeFecha } from "./reservar";
 
@@ -39,43 +41,41 @@ export default async function DetalleDeClase({ params }: Props) {
     });
   }
 
+  const color = colorDeDisciplina(clase.disciplina);
+
   return (
-    <article className="flex flex-col gap-4">
-      <Card>
-        <CardHeader>
-          <h1 className="break-words text-2xl font-bold">{clase.nombre}</h1>
-          <CardDescription>
+    <article className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start">
+      <section
+        style={estiloDeDisco(color)}
+        className="overflow-hidden rounded-md border border-t-8 border-t-[var(--disco)] bg-card"
+      >
+        <div className="flex flex-col gap-3 p-6">
+          <MarcaDisciplina disciplina={clase.disciplina} color={color} className="text-sm font-medium" />
+          <h1 className="break-words text-4xl font-bold leading-none sm:text-5xl">{clase.nombre}</h1>
+          <p className="cifras text-2xl font-semibold">
             {NOMBRE_DIA[clase.diaSemana]} de {clase.horaInicio} a {clase.horaFin}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-muted-foreground">Disciplina</dt>
-              <dd className="break-words">{clase.disciplina}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Profesor</dt>
-              <dd className="break-words">{clase.profesor.usuario.nombre}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Cupo por clase</dt>
-              <dd>{clase.cupoMaximo} personas</dd>
-            </div>
-            {clase.salon ? (
-              <div>
-                <dt className="text-muted-foreground">Salón</dt>
-                <dd className="break-words">{clase.salon}</dd>
-              </div>
-            ) : null}
-          </dl>
-        </CardContent>
-      </Card>
+          </p>
+        </div>
+        <dl className="grid gap-px border-t bg-border text-sm sm:grid-cols-3">
+          <div className="bg-card px-6 py-4">
+            <dt className="text-muted-foreground">Profesor</dt>
+            <dd className="break-words font-medium">{clase.profesor.usuario.nombre}</dd>
+          </div>
+          <div className="bg-card px-6 py-4">
+            <dt className="text-muted-foreground">Cupo por clase</dt>
+            <dd className="font-medium">{clase.cupoMaximo} personas</dd>
+          </div>
+          <div className="bg-card px-6 py-4">
+            <dt className="text-muted-foreground">Salón</dt>
+            <dd className="break-words font-medium">{clase.salon ?? "Sin asignar"}</dd>
+          </div>
+        </dl>
+      </section>
 
       {usuario.rol === "CLIENTE" ? (
         <Card>
           <CardHeader>
-            <CardTitle>Reservar un lugar</CardTitle>
+            <CardTitle className="text-2xl">Reservar un lugar</CardTitle>
             <CardDescription>
               Necesitás una suscripción vigente. Podés cancelar hasta 2 horas antes del inicio.
             </CardDescription>
