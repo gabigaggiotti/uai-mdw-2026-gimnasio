@@ -19,9 +19,9 @@ export function SinDatos({
   accion?: { href: string; texto: string };
 }) {
   return (
-    <Card className="border-dashed">
+    <Card className="border-2 border-dashed bg-card/60">
       <CardHeader>
-        <CardTitle>{titulo}</CardTitle>
+        <CardTitle className="text-2xl">{titulo}</CardTitle>
         <CardDescription>{descripcion}</CardDescription>
       </CardHeader>
       {accion ? (

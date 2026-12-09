@@ -5,7 +5,7 @@ import { listarReservasDeCliente } from "@/lib/db/reservas";
 import { formatearDia } from "@/lib/utils";
 import { EstadoDeReserva } from "@/components/estado-reserva";
 import { SinDatos } from "@/components/sin-datos";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Almanaque } from "@/components/almanaque";
 
 export const metadata = { title: "Mis reservas — Gimnasio" };
 
@@ -22,8 +22,8 @@ export default async function MisReservas() {
   const reservas = await listarReservasDeCliente(usuario.id);
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">Mis reservas</h1>
+    <section className="flex max-w-3xl flex-col gap-6">
+      <h1 className="text-4xl font-bold leading-none sm:text-5xl">Mis reservas</h1>
 
       {reservas.length === 0 ? (
         <SinDatos
@@ -32,21 +32,23 @@ export default async function MisReservas() {
           accion={{ href: "/", texto: "Ver la grilla" }}
         />
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-2">
           {reservas.map((reserva) => (
             <li key={reserva.id}>
-              <Link href={`/reservas/${reserva.id}`} className="block rounded-lg">
-                <Card className="transition-colors hover:bg-accent">
-                  <CardHeader className="flex-row flex-wrap items-start justify-between gap-2">
-                    <div className="flex flex-col gap-1">
-                      <CardTitle className="break-words">{reserva.clase.nombre}</CardTitle>
-                      <CardDescription>
-                        {formatearDia(reserva.fecha)} · {reserva.clase.horaInicio} a {reserva.clase.horaFin}
-                      </CardDescription>
-                    </div>
-                    <EstadoDeReserva estado={reserva.estado} />
-                  </CardHeader>
-                </Card>
+              <Link
+                href={`/reservas/${reserva.id}`}
+                className="group flex items-center gap-4 rounded-md border bg-card p-3 transition-colors hover:border-foreground/40 hover:bg-accent"
+              >
+                <Almanaque fecha={reserva.fecha} />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="break-words font-display text-xl font-bold leading-tight group-hover:underline">
+                    {reserva.clase.nombre}
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {formatearDia(reserva.fecha)}, de {reserva.clase.horaInicio} a {reserva.clase.horaFin}
+                  </span>
+                </span>
+                <EstadoDeReserva estado={reserva.estado} />
               </Link>
             </li>
           ))}

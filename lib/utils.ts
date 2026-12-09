@@ -27,3 +27,13 @@ export function formatearDia(fecha: Date): string {
 export function aIsoDia(fecha: Date): string {
   return fecha.toISOString().slice(0, 10);
 }
+
+/**
+ * Las partes de una fecha para dibujarla como en un almanaque: "lun", "16",
+ * "nov". En UTC por el mismo motivo que formatearDia.
+ */
+export function partesDeFecha(fecha: Date): { semana: string; dia: string; mes: string } {
+  const parte = (opciones: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("es-AR", { ...opciones, timeZone: "UTC" }).format(fecha).replace(".", "");
+  return { semana: parte({ weekday: "short" }), dia: parte({ day: "numeric" }), mes: parte({ month: "short" }) };
+}

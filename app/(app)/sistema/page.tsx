@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EjemploDeCampos } from "./ejemplo-campos";
+import { NOMBRE_DIA } from "@/lib/clases";
+import { colorDeDisciplina } from "@/lib/disciplinas";
 
 export const metadata = { title: "Sistema visual — Gimnasio" };
 
@@ -109,21 +111,26 @@ export default async function Sistema() {
               id: "demo-1",
               nombre: "Spinning",
               disciplina: "Cardio",
+              color: colorDeDisciplina("Cardio"),
               profesor: "Profesora de ejemplo",
               dia: "Lunes",
-              horario: "18:00 a 19:00",
-              cupo: "cupo 20",
+              horaInicio: "18:00",
+              horaFin: "19:00",
+              cupo: "Cupo de 20 personas",
             },
             {
               id: "demo-2",
               nombre: TEXTO_LARGUISIMO,
               disciplina: "Funcional",
+              color: colorDeDisciplina("Funcional"),
               profesor: "Profesor de ejemplo",
               dia: "Martes",
-              horario: "07:00 a 08:00",
-              cupo: "cupo 12",
+              horaInicio: "07:00",
+              horaFin: "08:00",
+              cupo: "Cupo de 12 personas",
             },
           ]}
+          dias={Object.values(NOMBRE_DIA).map((nombre) => ({ nombre }))}
         />
       </section>
 
