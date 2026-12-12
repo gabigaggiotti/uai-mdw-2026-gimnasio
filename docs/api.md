@@ -7,7 +7,8 @@
 
 La identidad se obtiene de la sesión de Auth.js en el servidor. Ningún endpoint
 acepta `usuarioId` o `rol` como identidad desde el body, headers o query string.
-Las rutas de negocio requieren sesión; no hay endpoints de datos públicos.
+Las rutas de negocio requieren sesión; no hay endpoints de datos públicos. La única
+ruta sin sesión es `GET /api/salud`, que no devuelve datos (ver abajo).
 
 | Operaciones | Roles permitidos | Alcance |
 |---|---|---|
@@ -31,6 +32,19 @@ Las rutas de negocio requieren sesión; no hay endpoints de datos públicos.
 `requerirUsuario` responde `401` si falta la sesión y `403` si el rol no está
 permitido. Para la pertenencia, `lib/db/` incluye el usuario de sesión en el
 `where`; una fila ajena y una inexistente producen el mismo `404`.
+
+## Salud del sistema
+
+`GET /api/salud` no requiere sesión. Hace un `SELECT 1` contra la base, con 5
+segundos de tiempo máximo, y responde:
+
+| Status | Body | Cuándo |
+|---|---|---|
+| `200` | `{ "estado": "ok" }` | La base respondió |
+| `503` | `{ "estado": "sin base" }` | La consulta falló o tardó más de 5 s. El detalle va al log, no a la respuesta |
+
+Un cron de Vercel (`vercel.json`) lo llama todos los días a las 12:17 UTC. Esa
+consulta diaria evita que Supabase pause el proyecto gratuito por 7 días sin uso.
 
 ## Los errores, en detalle
 
